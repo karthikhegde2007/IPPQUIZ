@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>IPP – Introduction to Python Programming Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f;
+  --surface:#0f1423;
+  --surface2:#151c2e;
+  --border:rgba(255,255,255,0.07);
+  --text:#f1f5f9;
+  --muted:#64748b;
+  --u1:#f59e0b; --u1d:rgba(245,158,11,.13);
+  --u2:#34d399; --u2d:rgba(52,211,153,.13);
+  --u3:#60a5fa; --u3d:rgba(96,165,250,.13);
+  --u4:#f472b6; --u4d:rgba(244,114,182,.13);
+  --u5:#a78bfa; --u5d:rgba(167,139,250,.13);
+  --green:#10b981; --red:#ef4444;
+  --acc:#38bdf8;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+/* ORBS */
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;}
+.orb1{width:320px;height:320px;background:rgba(96,165,250,.05);top:-80px;right:-80px;}
+.orb2{width:260px;height:260px;background:rgba(167,139,250,.05);bottom:-60px;left:-60px;}
+.orb3{width:180px;height:180px;background:rgba(52,211,153,.04);top:50%;left:50%;transform:translate(-50%,-50%);}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;position:relative;z-index:1;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* ═══════════════ WELCOME ═══════════════ */
+#s-welcome{padding:20px 16px 40px;align-items:center;}
+
+.brand{text-align:center;margin-bottom:24px;padding-top:12px;}
+.brand-icon{font-size:54px;display:block;margin-bottom:6px;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.brand-title{font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:800;
+  background:linear-gradient(135deg,#f59e0b,#60a5fa,#a78bfa);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;}
+.brand-sub{font-size:.75rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:5px;}
+.brand-tagline{font-size:.82rem;color:rgba(241,245,249,.5);margin-top:8px;}
+
+.name-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:18px 16px;width:100%;max-width:460px;margin-bottom:20px;
+  box-shadow:0 4px 24px rgba(0,0,0,.4);}
+.lbl{font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.name-inp{width:100%;background:rgba(255,255,255,.05);border:1.5px solid var(--border);
+  border-radius:12px;padding:13px 15px;color:#fff;font-family:'DM Sans',sans-serif;
+  font-size:.95rem;outline:none;transition:border .2s,box-shadow .2s;}
+.name-inp:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(56,189,248,.1);}
+.name-inp::placeholder{color:var(--muted);}
+
+.sec-title{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;width:100%;max-width:460px;
+  display:flex;align-items:center;gap:8px;}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.units-grid{display:flex;flex-direction:column;gap:10px;width:100%;max-width:460px;}
+
+.unit-card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;
+  padding:15px 16px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:12px;box-shadow:0 2px 12px rgba(0,0,0,.3);}
+.unit-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .22s;}
+.unit-card:hover::before,.unit-card.sel::before{opacity:1;}
+.unit-card.u1::before{background:var(--u1d);}
+.unit-card.u2::before{background:var(--u2d);}
+.unit-card.u3::before{background:var(--u3d);}
+.unit-card.u4::before{background:var(--u4d);}
+.unit-card.u5::before{background:var(--u5d);}
+.unit-card.sel{border-width:2px;}
+.unit-card.u1.sel{border-color:var(--u1);}
+.unit-card.u2.sel{border-color:var(--u2);}
+.unit-card.u3.sel{border-color:var(--u3);}
+.unit-card.u4.sel{border-color:var(--u4);}
+.unit-card.u5.sel{border-color:var(--u5);}
+.u-icon{font-size:1.6rem;position:relative;flex-shrink:0;}
+.u-info{flex:1;position:relative;min-width:0;}
+.u-label{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.u-meta{font-size:.7rem;color:var(--muted);margin-top:2px;}
+.u-check{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;font-size:.65rem;
+  transition:all .2s;flex-shrink:0;position:relative;}
+.unit-card.sel .u-check{background:currentColor;border-color:currentColor;color:#fff;}
+.unit-card.u1 .u-label,.unit-card.u1 .u-check{color:var(--u1);}
+.unit-card.u2 .u-label,.unit-card.u2 .u-check{color:var(--u2);}
+.unit-card.u3 .u-label,.unit-card.u3 .u-check{color:var(--u3);}
+.unit-card.u4 .u-label,.unit-card.u4 .u-check{color:var(--u4);}
+.unit-card.u5 .u-label,.unit-card.u5 .u-check{color:var(--u5);}
+
+.btn-start{width:100%;max-width:460px;margin-top:18px;padding:16px;border-radius:14px;border:none;
+  cursor:pointer;font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.5px;
+  background:linear-gradient(135deg,#f59e0b,#60a5fa);color:#fff;
+  box-shadow:0 4px 20px rgba(96,165,250,.3);transition:all .22s;}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(96,165,250,.4);}
+.btn-start:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* ═══════════════ QUIZ ═══════════════ */
+#s-quiz{padding:0;}
+.quiz-layout{display:flex;flex-direction:column;height:100vh;max-height:100vh;}
+
+.q-topbar{flex-shrink:0;padding:12px 14px 10px;
+  background:rgba(7,9,15,.96);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;}
+.q-player{font-size:.76rem;color:var(--muted);font-weight:500;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:45%;}
+.q-player b{color:var(--text);}
+.q-timer{margin-left:auto;font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;
+  padding:6px 13px;border-radius:20px;background:rgba(239,68,68,.1);
+  border:1px solid rgba(239,68,68,.2);color:#fff;
+  display:flex;align-items:center;gap:4px;transition:all .3s;white-space:nowrap;flex-shrink:0;}
+.q-timer.warn{background:rgba(239,68,68,.25);border-color:rgba(239,68,68,.6);
+  animation:tblink .7s ease-in-out infinite;}
+@keyframes tblink{0%,100%{opacity:1}50%{opacity:.55}}
+
+.q-progress{flex-shrink:0;padding:10px 14px 12px;background:var(--bg);}
+.prog-row{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-bottom:6px;}
+.prog-row span:last-child{font-weight:600;color:var(--text);}
+.prog-track{height:5px;background:rgba(255,255,255,.06);border-radius:5px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:5px;transition:width .45s ease;}
+
+.q-body{flex:1;overflow-y:auto;padding:14px 14px 6px;}
+.q-unit-tag{display:inline-flex;align-items:center;gap:6px;font-size:.67rem;
+  letter-spacing:1.5px;text-transform:uppercase;font-weight:600;
+  border-radius:20px;padding:5px 12px;margin-bottom:10px;}
+.q-number{font-size:.68rem;color:var(--muted);letter-spacing:1px;margin-bottom:7px;
+  font-family:'Syne',sans-serif;}
+.q-text{font-size:.97rem;font-weight:500;line-height:1.65;margin-bottom:16px;color:var(--text);}
+.q-code{background:#0d1117;border:1px solid rgba(255,255,255,.1);border-radius:10px;
+  padding:12px 14px;margin-bottom:16px;font-family:'Courier New',monospace;
+  font-size:.8rem;color:#e2e8f0;line-height:1.6;white-space:pre-wrap;word-break:break-word;
+  overflow-x:auto;}
+
+.opts{display:flex;flex-direction:column;gap:9px;padding-bottom:14px;}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:13px 13px;
+  border-radius:14px;border:1.5px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.03);cursor:pointer;transition:all .2s;
+  text-align:left;color:var(--text);font-family:'DM Sans',sans-serif;
+  font-size:.88rem;line-height:1.45;width:100%;}
+.opt:active{transform:scale(.985);}
+.opt:not(:disabled):hover{border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.06);}
+.opt-ltr{min-width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;flex-shrink:0;margin-top:1px;transition:all .2s;}
+.opt.correct{border-color:var(--green)!important;background:rgba(16,185,129,.11)!important;}
+.opt.correct .opt-ltr{background:var(--green);border-color:var(--green);color:#fff;}
+.opt.wrong{border-color:var(--red)!important;background:rgba(239,68,68,.11)!important;}
+.opt.wrong .opt-ltr{background:var(--red);border-color:var(--red);color:#fff;}
+.opt.dim{opacity:.32;}
+.opt:disabled{cursor:default;}
+
+.feedback{flex-shrink:0;margin:0 14px 10px;border-radius:12px;padding:11px 14px;
+  font-size:.83rem;font-weight:600;display:none;align-items:flex-start;gap:8px;line-height:1.4;}
+.feedback.show{display:flex;}
+.feedback.ok{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.28);color:#6ee7b7;}
+.feedback.no{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.28);color:#fca5a5;}
+
+.q-bottom{flex-shrink:0;padding:11px 14px;border-top:1px solid var(--border);
+  background:rgba(7,9,15,.96);backdrop-filter:blur(12px);
+  display:flex;gap:9px;}
+.btn-nav{flex:1;padding:13px;border-radius:12px;border:none;cursor:pointer;
+  font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.3px;transition:all .2s;}
+.btn-nav:disabled{opacity:.28;cursor:not-allowed;}
+.btn-prev{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--muted);}
+.btn-prev:not(:disabled):hover{background:rgba(255,255,255,.1);color:var(--text);}
+.btn-next-q{background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;
+  box-shadow:0 2px 12px rgba(56,189,248,.22);}
+.btn-next-q:not(:disabled):hover{box-shadow:0 4px 20px rgba(56,189,248,.38);}
+.btn-submit-q{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;
+  box-shadow:0 2px 12px rgba(245,158,11,.22);}
+.btn-submit-q:not(:disabled):hover{box-shadow:0 4px 20px rgba(245,158,11,.38);}
+
+/* ═══════════════ RESULT ═══════════════ */
+#s-result{padding:18px 14px 36px;align-items:center;overflow-y:auto;}
+.res-hero{text-align:center;margin-bottom:20px;max-width:460px;width:100%;}
+.res-emoji{font-size:54px;display:block;margin-bottom:8px;animation:bounce .9s ease infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.res-title{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;}
+.res-sub{font-size:.8rem;color:var(--muted);margin-top:4px;}
+
+.donut-wrap{position:relative;width:130px;height:130px;margin:0 auto 18px;}
+.donut-wrap svg{transform:rotate(-90deg);}
+.donut-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.donut-pct{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;}
+.donut-lbl{font-size:.62rem;color:var(--muted);letter-spacing:1px;margin-top:1px;}
+
+.res-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;
+  width:100%;max-width:460px;margin-bottom:18px;}
+.res-stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:13px 6px;text-align:center;}
+.res-stat .n{font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:800;}
+.res-stat .l{font-size:.62rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.nc{color:var(--green);} .nw{color:var(--red);} .nt{color:var(--acc);}
+
+.breakdown{width:100%;max-width:460px;margin-bottom:18px;
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;}
+.bk-title{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;
+  color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+.bk-row{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
+.bk-lbl{font-size:.68rem;color:var(--muted);width:52px;flex-shrink:0;}
+.bk-bar-wrap{flex:1;height:6px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden;}
+.bk-bar{height:100%;border-radius:6px;transition:width 1s ease;}
+.bk-sc{font-size:.72rem;font-weight:600;width:36px;text-align:right;flex-shrink:0;}
+
+.review-wrap{width:100%;max-width:460px;}
+.rev-title{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;
+  color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+.rev-item{border-radius:14px;padding:13px;margin-bottom:9px;border:1.5px solid;}
+.rev-item.rc{border-color:rgba(16,185,129,.28);background:rgba(16,185,129,.05);}
+.rev-item.rw{border-color:rgba(239,68,68,.28);background:rgba(239,68,68,.05);}
+.rev-item.rs{border-color:rgba(100,116,139,.18);background:rgba(100,116,139,.04);}
+.rev-q{font-size:.82rem;font-weight:500;line-height:1.5;margin-bottom:7px;}
+.rev-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.rtag{font-size:.7rem;padding:3px 10px;border-radius:20px;font-weight:600;}
+.rtag.your{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.22);}
+.rtag.corr{background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(16,185,129,.22);}
+.rtag.skip{background:rgba(100,116,139,.14);color:var(--muted);border:1px solid rgba(100,116,139,.2);}
+
+.btn-retake{width:100%;max-width:460px;padding:14px;margin-top:18px;
+  border-radius:14px;border:none;cursor:pointer;
+  font-family:'Syne',sans-serif;font-size:.93rem;font-weight:700;
+  background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;
+  box-shadow:0 4px 18px rgba(56,189,248,.28);transition:all .2s;}
+.btn-retake:hover{transform:translateY(-2px);}
+
+/* CONFETTI */
+.conf-c{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden;}
+.cc{position:absolute;border-radius:2px;animation:cffall linear forwards;}
+@keyframes cffall{0%{opacity:1;transform:translateY(-10px) rotate(0deg)}
+100%{opacity:0;transform:translateY(110vh) rotate(520deg)}}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:4px;}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="conf-c" id="confetti"></div>
+
+<!-- ══ WELCOME ══ -->
+<div class="screen active" id="s-welcome">
+  <div class="brand">
+    <span class="brand-icon">🐍</span>
+    <div class="brand-title">IPP Quiz</div>
+    <div class="brand-sub">Introduction to Python Programming</div>
+    <div class="brand-tagline">Chapter-wise · Original Order · Instant Feedback</div>
+  </div>
+
+  <div class="name-card">
+    <div class="lbl">Your Name</div>
+    <input class="name-inp" id="nameInp" type="text" placeholder="Enter your full name…" maxlength="40" autocomplete="off"/>
+  </div>
+
+  <div class="sec-title">Select Unit</div>
+
+  <div class="units-grid" id="unitsGrid"></div>
+
+  <button class="btn-start" id="btnStart" disabled onclick="startQuiz()">🚀 Start Quiz</button>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div class="screen" id="s-quiz">
+  <div class="quiz-layout">
+    <div class="q-topbar">
+      <div class="q-player">👤 <b id="qPlayerName">—</b></div>
+      <div class="q-timer" id="timerBox">⏱ <span id="timerTxt">30:00</span></div>
+    </div>
+    <div class="q-progress">
+      <div class="prog-row">
+        <span id="progLabel">Q 1 / 35</span>
+        <span id="progAns">0 answered</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    </div>
+    <div class="q-body" id="qBody">
+      <div class="q-unit-tag" id="qUnitTag"></div>
+      <div class="q-number" id="qNum"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="opts" id="optsGrid"></div>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="q-bottom">
+      <button class="btn-nav btn-prev" id="btnPrev" onclick="prevQ()">← Back</button>
+      <button class="btn-nav btn-next-q" id="btnNext" disabled onclick="nextQ()">Next →</button>
+      <button class="btn-nav btn-submit-q" id="btnSubmit" style="display:none" onclick="submitQuiz()">Submit ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RESULT ══ -->
+<div class="screen" id="s-result">
+  <div class="res-hero">
+    <span class="res-emoji" id="resEmoji">🏆</span>
+    <div class="res-title" id="resTitle">Well Done!</div>
+    <div class="res-sub" id="resSub"></div>
+  </div>
+  <div class="donut-wrap">
+    <svg width="130" height="130" viewBox="0 0 130 130">
+      <circle cx="65" cy="65" r="55" stroke="rgba(255,255,255,.06)" stroke-width="11" fill="none"/>
+      <circle id="donutRing" cx="65" cy="65" r="55" stroke="url(#dg)" stroke-width="11" fill="none"
+        stroke-linecap="round" stroke-dasharray="345.4" stroke-dashoffset="345.4"/>
+      <defs>
+        <linearGradient id="dg" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#60a5fa"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="donut-inner">
+      <div class="donut-pct" id="donutPct">0%</div>
+      <div class="donut-lbl">SCORE</div>
+    </div>
+  </div>
+  <div class="res-stats">
+    <div class="res-stat"><div class="n nt" id="rTotal">0</div><div class="l">Total</div></div>
+    <div class="res-stat"><div class="n nc" id="rCorrect">0</div><div class="l">Correct</div></div>
+    <div class="res-stat"><div class="n nw" id="rWrong">0</div><div class="l">Wrong</div></div>
+  </div>
+  <div class="breakdown" id="breakdown"></div>
+  <div class="review-wrap">
+    <div class="rev-title">📋 Question Review</div>
+    <div id="revList"></div>
+  </div>
+  <button class="btn-retake" onclick="retake()">↩ Choose Another Unit</button>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   ALL 5 UNITS — ORIGINAL PDF ORDER
+══════════════════════════════════════════ */
+const UNITS = [
+
+/* ─── UNIT 1 ─── */
+{
+  id:1, label:"Unit 1", color:"#f59e0b", icon:"📘",
+  name:"Basics, Operators & Control Flow",
+  qs:[
+    {q:"Which of the following is the correct extension of the Python file?",
+     o:[".python",".pl",".py",".p"], a:2},
+    {q:"What will be the value of the following Python expression?\n4 + 3 % 5",
+     o:["7","2","4","1"], a:0},
+    {q:"What is the order of precedence in Python?",
+     o:["Exponential, Parentheses, Multiplication, Division, Addition, Subtraction",
+        "Exponential, Parentheses, Division, Multiplication, Addition, Subtraction",
+        "Parentheses, Exponential, Multiplication, Addition, Division, Subtraction",
+        "Parentheses, Exponential, Multiplication, Division, Addition, Subtraction"], a:3},
+    {q:"What are the values of the following Python expressions?\n2**(3**2)\n(2**3)**2\n2**3**2",
+     o:["512, 64, 512","512, 512, 512","64, 512, 64","64, 64, 64"], a:0},
+    {q:"Which of the following functions is a built-in function in Python?",
+     o:["factorial()","print()","seed()","sqrt()"], a:1},
+    {q:"Which of the following is FALSE about Identifiers?",
+     o:["Identifiers can be a combination of uppercase/lowercase letters, digits or an underscore",
+        "An Identifier can start with a digit",
+        "We can't use special symbols like !,#,@,%,$ in an Identifier",
+        "Identifier can be of any length"], a:1},
+    {q:"Which of the following is an Identity operator?",
+     o:["in","not in","not","is"], a:3},
+    {q:"What does 3 ^ 4 evaluate to?",
+     o:["81","12","0.75","7"], a:3},
+    {q:"Which is the correct operator for power (x^y)?",
+     o:["x^y","x**y","x^^y","x*y"], a:1},
+    {q:"Which of the following operators has its associativity from right to left?",
+     o:["+","//","%","**"], a:3},
+    {q:"What will be the output of X & Y if x = 15 and y = 12?",
+     o:["b1101","0b1101","12","1101"], a:2},
+    {q:"Which of the following represents the bitwise XOR operator?",
+     o:["&","^","|","!"], a:1},
+    {q:"Which of the following is invalid?",
+     o:["_a = 1","_ a = 1","str _ = 1","str# = 1"], a:3},
+    {q:"What is a variable in Python?",
+     o:["A reserved word","A data type","A location in memory to store data","A function"], a:2},
+    {q:"Which of the following is NOT a valid data type in Python?",
+     o:["int","float","char","str"], a:2},
+    {q:"Which symbol is used to start a single-line comment in Python?",
+     o:["//","/* */","`","#"], a:3},
+    {q:"How do you write a multi-line comment in Python?",
+     o:["Using /* and */","Using // at the beginning of each line",
+        'Using triple quotes ("""...""" or \'\'\'...\'\'\')',"Using # at the beginning of each line"], a:2},
+    {q:"How many elif statements can an if-else block contain?",
+     o:["Only 1","Only 2","As many as needed","None"], a:2},
+    {q:"Which of these is NOT a valid for loop syntax in Python?",
+     o:["for i in range(5):","for i in [1, 2, 3]:","for i = 0; i < 5; i++:","for i in 'hello':"], a:2},
+    {q:"What does range(5) produce?",
+     o:["1, 2, 3, 4, 5","0, 1, 2, 3, 4","5, 4, 3, 2, 1","0, 1, 2, 3, 4, 5"], a:1},
+    {q:"What is the syntax for an if statement in Python?",
+     o:["if condition:","if condition;","if (condition)","if condition then"], a:0},
+    {q:"What does the elif statement do in Python?",
+     o:["Executes code if the previous if condition is True",
+        "Executes code if the previous if condition is False",
+        "Executes code if the previous if and elif conditions are False",
+        "Creates a new loop"], a:1},
+    {q:"What does the range() function do in Python?",
+     o:["Creates a list of characters","Creates a list of numbers",
+        "Creates a list of strings","Creates a list of dictionaries"], a:1},
+    {q:"What will be the output of the following code?\nfor i in range(5):\n    if i == 3:\n        break\n    print(i)",
+     o:["0 1 2 3 4","0 1 2 3","0 1 2","0 1 2 3 4 5"], a:2},
+    {q:"What will this code output?\nx = 0\nif x:\n    print('True')\nelse:\n    print('False')",
+     o:["True","False","Error","No output"], a:1},
+    {q:"What is the purpose of a loop in Python?",
+     o:["To execute a code block once","To stop a program",
+        "To execute a code block multiple times","To check the validity of an expression"], a:2},
+    {q:"Which keyword is used to exit a loop in Python?",
+     o:["exit","stop","break","return"], a:2},
+    {q:"What does the 'continue' keyword do in a loop?",
+     o:["Pauses the loop","Stops the loop",
+        "Skips the rest of the code inside the loop for the current iteration","Exits the program"], a:2},
+    {q:"Which loop is typically used when the number of iterations is known?",
+     o:["For loop","While loop","Do-while loop","Infinite loop"], a:0},
+    {q:"What will be the output of the following code?\nfor i in range(1, 6):\n    if i == 3:\n        continue\n    print(i)",
+     o:["1 2","1 2 3","1 2 4 5","1 2 4"], a:2},
+    {q:"What will be the output of the following Python code?\ni = 1\nwhile False:\n    if i%2 == 0:\n        break\n    print(i, end=' ')\n    i += 2",
+     o:["1","1 3 5 7 …","1 2 3 4 …","No Output"], a:3},
+    {q:"What will be the output of the following Python code?\ncount = 0\nwhile count < 3:\n    print('Hello')\n    count += 1\nelse:\n    print('Else block')",
+     o:['Prints "Hello" three times and then prints "Else block."',
+        'Prints "Hello" four times.',
+        'Prints "Else block" three times.',
+        'Raises a SyntaxError'], a:0},
+    {q:"What does the pass statement do in Python?",
+     o:["Exits a loop","Acts as a placeholder that does nothing",
+        "Skips the rest of the code in a block","Raises an exception"], a:1},
+    {q:"What will be the output of the following code snippet?\nfor i in range(3):\n    if i == 1:\n        pass\n    print(i)",
+     o:["0 1 2","0 2","0 0 0","Error"], a:0},
+    {q:"What will be the output of the following Python code?\nnum = 10\nwhile num > 0:\n    if num % 2 == 0:\n        print(num, end=' ')\n    num -= 1",
+     o:["Prints even numbers in reverse order from 10 to 1.",
+        "Prints odd numbers in the range [1, 10].",
+        "Prints even numbers in the range [1, 10].",
+        "Raises a SyntaxError."], a:0},
+  ]
+},
+
+/* ─── UNIT 2 ─── */
+{
+  id:2, label:"Unit 2", color:"#34d399", icon:"🔧",
+  name:"Functions, Modules & Recursion",
+  qs:[
+    {q:"Which keyword is used for function?",
+     o:["Fun","Define","def","Function"], a:2},
+    {q:"What will be the output of the following Python code?\ndef printMax(a, b):\n    if a > b:\n        print(a, 'is maximum')\n    elif a == b:\n        print(a, 'is equal to', b)\n    else:\n        print(b, 'is maximum')\nprintMax(3, 4)",
+     o:["3","4","4 is maximum","None of the mentioned"], a:2},
+    {q:"What is the purpose of the return statement in a function?",
+     o:["To stop the execution of the function","To print a value to the console",
+        "To return a value to the caller","To define a recursive function"], a:2},
+    {q:"How is a function declared in Python?",
+     o:["def function function_name():","def function_name():",
+        "declare function function_name():","declare function_name():"], a:1},
+    {q:"Which one of the following is the correct way of calling a function?",
+     o:["function_name()","call function_name()","Cret function_name()","function function_name()"], a:0},
+    {q:"________ are the arguments passed to a function in correct positional order.",
+     o:["Required arguments","Keyword arguments","Default arguments","Variable-length arguments"], a:0},
+    {q:"What is a function in Python?",
+     o:["A block of code that only runs when it is called","A variable used to store data",
+        "A way to print output to the console","An error message"], a:0},
+    {q:"What will be the output of the following code?\ndef check(number):\n    if number % 2 == 0:\n        return 'Even'\n    else:\n        return 'Odd'\nprint(check(3))",
+     o:["Even","Odd","Error","None"], a:1},
+    {q:"Which one of the following is incorrect about local and global variables?",
+     o:["The variables used inside function are called local variables.",
+        "The local variables of a particular function can be used inside other functions.",
+        "The variables used outside function are called global variables.",
+        "In order to change the value of global variable inside function, keyword global is used."], a:1},
+    {q:"What is a variable defined outside a function referred to as?",
+     o:["A static variable","A global variable","A local variable","An automatic variable"], a:1},
+    {q:"What is a variable defined inside a function referred to as?",
+     o:["A static variable","A global variable","A local variable","An automatic variable"], a:2},
+    {q:"What will be the output of the following code snippet?\ndef add(a, b=10):\n    return a + b\nresult = add(5)\nprint(result)",
+     o:["5","10","15","Error"], a:2},
+    {q:"How do you create a function with no parameters in Python?",
+     o:["def myFunction():","def myFunction(None):","def myFunction(0):","def myFunction(empty):"], a:0},
+    {q:"What will be the output of the following code?\ndef sum(a, b=2):\n    return a + b\nprint(sum(3))",
+     o:["3","5","6","Error"], a:1},
+    {q:"Which of the following is a valid function name in Python?",
+     o:["1_function","function_name","function-name","function.name"], a:1},
+    {q:"Which of these is FALSE about recursion?",
+     o:["Every recursive function must have a base case",
+        "Infinite recursion can occur if the base case isn't properly mentioned",
+        "A recursive function makes the code easier to understand",
+        "Every recursive function must have a return value"], a:3},
+    {q:"What happens if the base condition isn't defined in recursive programs?",
+     o:["Program gets into an infinite loop","Program runs once",
+        "Program runs n number of times (n = argument)","An exception is thrown"], a:0},
+    {q:"Which keyword is used for function? (repeated concept check)",
+     o:["define","fun","def","function"], a:2},
+    {q:"How many keyword arguments can be passed to a function in a single function call?",
+     o:["zero","one","zero or more","one or more"], a:2},
+    {q:"What will be the output of the following Python code?\ny = 6\nz = lambda x: x * y\nprint(z(8))",
+     o:["48","14","64","60"], a:0},
+    {q:"What will be the output of the following Python code?\ndef printMax(a, b):\n    if a > b: print(a,'is maximum')\n    elif a == b: print(a,'is equal to',b)\n    else: print(b,'is maximum')\nprintMax(3, 4)",
+     o:["3","4","4 is maximum","None of the mentioned"], a:2},
+    {q:"Which of the following is NOT an advantage of using modules?",
+     o:["Provides a means of reuse of program code","Provides a means of dividing up tasks",
+        "Provides a means of reducing the size of the program",
+        "Provides a means of testing individual parts of the program"], a:2},
+    {q:"Which of the following is NOT a valid namespace?",
+     o:["Global namespace","Public namespace","Built-in namespace","Local namespace"], a:1},
+    {q:"What will be the output of the following Python code?\nfrom math import factorial\nprint(math.factorial(5))",
+     o:["120","Nothing is printed","Error, method factorial doesn't exist in math module",
+        "Error, the statement should be: print(factorial(5))"], a:3},
+    {q:"What is the order of namespaces in which Python looks for an identifier?",
+     o:["Global → Local → Built-in",
+        "Local → Global → Built-in",
+        "Built-in → Global → Local",
+        "Built-in → Local → Global"], a:1},
+    {q:"What is displayed on executing print(math.fabs(-3.4))?",
+     o:["-3.4","3.4","3","-3"], a:1},
+    {q:"What is the value of x if x = math.factorial(0)?",
+     o:["0","1","error","2"], a:1},
+    {q:"What is returned by int(math.pow(3, 2))?",
+     o:["6","9","error, third argument required","error, too many arguments"], a:1},
+    {q:"What are the two main types of functions?",
+     o:["Custom function","Built-in function & User defined function","User function","System function"], a:1},
+    {q:"What will be the output of the following code snippet?\ndef add(a, b):\n    return a + b\nresult = add(3, 5)\nprint(result)",
+     o:["8","16","None","5"], a:0},
+  ]
+},
+
+/* ─── UNIT 3 ─── */
+{
+  id:3, label:"Unit 3", color:"#60a5fa", icon:"📦",
+  name:"Lists, Strings, Sets, Tuples & Dictionaries",
+  qs:[
+    /* Strings & Lists */
+    {q:'What will be the output of the following Python statement?\n"abcd"[2:]',
+     o:["a","ab","cd","dc"], a:2},
+    {q:'What will be the output of the following Python code?\nstr1 = "helloworld"\nprint(str1[::-1])',
+     o:["dlrowolleh","hello","world","helloworld"], a:0},
+    {q:"What is the requirement when using + operator with string type?",
+     o:["One of the operands can be string","One of the operands can be integer",
+        "+ operator does not work with string","Both operands must be strings"], a:3},
+    {q:'What will be the output of "hello" + 1 + 2 + 3?',
+     o:["hello123","hello","Error","hello6"], a:2},
+    {q:"The format function, when applied on a string, returns",
+     o:["Error","int","bool","str"], a:3},
+    {q:'What will be the output of the following Python code?\nprint("xyyzxyzxzxyy".count(\'yy\'))',
+     o:["2","0","error","3"], a:0},
+    {q:"What will be the output of the following Python code?\nprint(\"Hello {0} and {1}\".format('foo', 'bin'))",
+     o:["Hello foo and bin","Hello ('foo', 'bin') and ('foo', 'bin')","Error","Hello {0} and {1}"], a:0},
+    {q:"Which of the following is the string replication operator?",
+     o:["//","/","+","*"], a:3},
+    {q:"What will be the output of the following Python code snippet?\nprint('abcdef12'.replace('cd', '12'))",
+     o:["abcdef12","ab12ef12","ab12efcd","ab1212efcd"], a:1},
+    {q:"Which of the following commands will NOT create a list?",
+     o:["list1 = list()","list1 = []","list1 = list([1, 2, 3])","list1 = list_create()"], a:3},
+    {q:"Let list1 = [4, 2, 2, 4, 5, 2, 1, 0]. What is the output of list1[:-2]?",
+     o:["[4, 2, 2, 4, 5, 2, 1, 0]","[4, 2, 2, 4, 5, 2, 1]","[4, 2, 2, 4, 5, 2]","Error"], a:2},
+    {q:"Suppose list1 = [2, 33, 222, 14, 25]. What is list1[::-1]?",
+     o:["Empty list","The same list","Reversed list","Error"], a:2},
+    {q:"Which of the following methods is used to add an element to the end of a list in Python?",
+     o:["append()","add()","insert()","extend()"], a:0},
+    {q:"Which of the following methods is used to remove the first occurrence of a specified element from a list in Python?",
+     o:["remove()","pop()","delete()","discard()"], a:0},
+    {q:"Which of the following methods is used to count the number of occurrences of a specified element in a list in Python?",
+     o:["count()","occurrences()","find()","search()"], a:0},
+    {q:"What will be the output of the following Python code snippet?\nmy_list = [1, 2, 3, 4, 5]\nprint(my_list.index(3))",
+     o:["3","2","4","Error"], a:1},
+    /* Sets, Tuples, Dicts */
+    {q:"Which of the following is a characteristic of a tuple in Python?",
+     o:["Tuples are mutable","Tuples can contain duplicate elements",
+        "Tuples do not allow indexing","Tuples do not allow mixed data types"], a:1},
+    {q:"Which of the following methods is used to remove all elements from a set?",
+     o:["remove()","pop()","discard()","clear()"], a:3},
+    {q:"What will happen if you try to access a dictionary key that does not exist?",
+     o:["Returns None","Raises a KeyError","Creates a new key with None as value","Returns an empty dictionary"], a:1},
+    {q:"Which of the following operations is NOT allowed in sets?",
+     o:["Adding a new element","Removing an element","Accessing elements by index","Checking membership using in"], a:2},
+    {q:"What is the correct way to create an empty tuple?",
+     o:["empty_tuple = {}","empty_tuple = []","empty_tuple = ()","empty_tuple = set()"], a:2},
+    {q:"Which of the following statements about dictionaries is TRUE?",
+     o:["Dictionary keys can be mutable","Dictionary values must be unique",
+        "Dictionary keys must be unique","Dictionaries maintain insertion order in all Python versions"], a:2},
+    {q:"Which of the following is the correct way to create a dictionary?",
+     o:["{1, 2, 3}","{ 'name': 'Alice', 'age': 25 }","[ 'name', 'Alice', 'age', 25 ]","( 'name': 'Alice', 'age': 25 )"], a:1},
+    {q:"Which of the following statements is TRUE about tuples?",
+     o:["Tuples are created using square brackets","Tuples support item assignment",
+        "Tuples consume more memory than lists","Tuples are faster than lists for iteration"], a:3},
+    {q:"Which method is used to get the value of a dictionary key without raising an error if the key does not exist?",
+     o:["fetch()","find()","get()","index()"], a:2},
+    {q:"Which one of the following is NOT TRUE about Tuples?",
+     o:["Tuples are immutable.","Tuples can contain elements of different data types.",
+        "Tuples support item assignment after creation.","Tuples can be indexed like lists."], a:2},
+    {q:"Which one of the following is NOT TRUE about Sets?",
+     o:["Sets are unordered collections of unique elements.","Sets allow duplicate values.",
+        "Sets support mathematical operations like union and intersection.",
+        "Elements in a set must be hashable."], a:1},
+    {q:"Which one of the following is NOT TRUE about Dictionaries?",
+     o:["Dictionary keys must be immutable.","Dictionary values must be unique.",
+        "Dictionaries store data as key-value pairs.","Dictionary keys must be unique."], a:1},
+    {q:"Which one of the following is NOT TRUE about Tuple operations?",
+     o:["Tuples support concatenation using the + operator.","Tuples can be converted into lists.",
+        "Tuples allow modifying elements directly.","Tuples support indexing and slicing."], a:2},
+    {q:"Which one of the following is NOT TRUE about Set operations?",
+     o:["Sets support adding elements using add() method.","Sets can be indexed using integers like lists.",
+        "Sets support removing elements using remove() method.",
+        "Sets allow checking membership using the in keyword."], a:1},
+    {q:"Which one of the following is NOT TRUE about Dictionary operations?",
+     o:["Dictionaries allow duplicate keys.","Dictionary values can be of any data type.",
+        "You can update a dictionary using the update() method.",
+        "Dictionaries can be created using curly braces {}."], a:0},
+    {q:"How do you add a new key-value pair to a dictionary?",
+     o:["dict.add(key, value)","dict[key] = value","dict.insert(key, value)","dict.append(key, value)"], a:1},
+    {q:"Which method is used to get all the keys from a dictionary?",
+     o:["keys()","items()","values()","get()"], a:0},
+    {q:"What will my_dict = {1: 'a', 2: 'b'}; my_dict[3] = 'c' do?",
+     o:["Update key 3 with value 'c'","Add a new key-value pair {3: 'c'}","Raise a KeyError","Remove key 1"], a:1},
+    {q:"What will be the output of set('hello')?",
+     o:["{'h', 'e', 'l', 'o'}","['h', 'e', 'l', 'l', 'o']","('h', 'e', 'l', 'l', 'o')","Error"], a:0},
+    {q:"What is the output of my_tuple = (1, 2, 3) * 2?",
+     o:["(1, 2, 3, 1, 2, 3)","(2, 4, 6)","[1, 2, 3, 1, 2, 3]","Error"], a:0},
+  ]
+},
+
+/* ─── UNIT 4 ─── */
+{
+  id:4, label:"Unit 4", color:"#f472b6", icon:"🏗️",
+  name:"OOP & File Handling",
+  qs:[
+    /* OOP */
+    {q:"Which of the following Python code creates an empty class?",
+     o:["class A:\n    return","class A:\n    pass","class A:","It is not possible to create an empty class"], a:1},
+    {q:"What does the following code output?\nclass People():\n    def __init__(self, name):\n        self.name = name\n    def namePrint(self):\n        print(self.name)\nperson1 = People('Sally')\nperson2 = People('Louise')\nperson1.namePrint()",
+     o:["Sally","Louise","Sally Louise","person1"], a:0},
+    {q:"The ________ keyword defines a template indicating the data in an object and functions that can be called on it.",
+     o:["class","object","Class","instance"], a:0},
+    {q:"Which of the following is correct with respect to OOP concept in Python?",
+     o:["Objects are real-world entities, while classes are not real.",
+        "Classes are real-world entities, while objects are not real.",
+        "Both objects and classes are real-world entities.",
+        "Both objects and classes are not real."], a:0},
+    {q:"How many objects and reference variables are there for the given Python code?\nclass A:\n    print('Inside class')\nA()\nA()\nobj = A()",
+     o:["2 and 1","3 and 3","3 and 1","3 and 2"], a:2},
+    {q:"In Python, what is a method inside a class?",
+     o:["attribute","object","argument","function"], a:3},
+    {q:"Which of the following is the correct way to define a class in Python?",
+     o:["class MyClass {}","class MyClass():","class MyClass:","MyClass class()"], a:2},
+    {q:"How do you create an object in Python?",
+     o:["MyClass object = new MyClass()","object = MyClass()","MyClass = object()","new MyClass()"], a:1},
+    {q:"What is the first argument passed to any class method in Python?",
+     o:["cls","self","this","method"], a:1},
+    {q:"Which of the following is NOT a characteristic of an object in Python?",
+     o:["It has a state (attributes)","It has behavior (methods)","It is immutable","It is an instance of a class"], a:2},
+    {q:"What is the term used to describe the process of creating an object from a class?",
+     o:["Inheritance","Polymorphism","Instantiation","Abstraction"], a:2},
+    {q:"What is the purpose of the __init__ method in a class?",
+     o:["It is used to define the class's destructor.",
+        "It is used to define the class's methods.",
+        "It is a constructor used to initialize the object's attributes.",
+        "It is used to define static methods."], a:2},
+    {q:"What is the meaning of self in a class method?",
+     o:["It refers to the class itself.",
+        "It refers to the instance of the class (the object).",
+        "It is a keyword used for inheritance.",
+        "It is a keyword used for polymorphism."], a:1},
+    {q:"What is the difference between a class attribute and an instance attribute?",
+     o:["Class attributes are accessible only within the class, while instance attributes are accessible from anywhere.",
+        "Class attributes are shared among all instances of the class, while instance attributes are unique to each instance.",
+        "Class attributes are defined using self, while instance attributes are defined without self.",
+        "Class attributes can be modified, while instance attributes are read-only."], a:1},
+    {q:"How do you access a class attribute?",
+     o:["Only through an instance of the class.",
+        "Only through the class name.",
+        "Both through the class name and through an instance of the class.",
+        "Only within the __init__ method."], a:2},
+    /* File Handling */
+    {q:"Which of the following is used to open a file in Python?",
+     o:["openfile()","open()","file.open()","fopen()"], a:1},
+    {q:"What is the default mode in which a file is opened using the open() function in Python?",
+     o:["Write mode ('w')","Read mode ('r')","Append mode ('a')","Binary mode ('rb')"], a:1},
+    {q:"Which of the following file extensions represents a text file?",
+     o:[".csv",".png",".txt",".mp4"], a:2},
+    {q:"What happens if you open an existing file in write ('w') mode?",
+     o:["The file will be deleted permanently.","The file's content will be overwritten.",
+        "The file's content will be appended.","The file cannot be opened in this mode."], a:1},
+    {q:"Which mode is used to add new content to an existing file without overwriting its content?",
+     o:["'w'","'r'","'a'","'wb'"], a:2},
+    {q:"How do you properly close a file in Python after performing file operations?",
+     o:["close(file)","file.close()","close.file()","end(file)"], a:1},
+    {q:"What is the purpose of the csv.reader() method in Python?",
+     o:["To write data to a CSV file","To read data from a CSV file",
+        "To delete data from a CSV file","To rename a CSV file"], a:1},
+    {q:"What will happen if you try to read a file that does not exist in 'r' mode?",
+     o:["The file will be created.","An error will occur.",
+        "The program will continue without reading the file.","None of the above."], a:1},
+    {q:"Which function is used to read a specific number of characters from a file in Python?",
+     o:["readlines()","readline()","read()","readchar()"], a:2},
+    {q:"What is the primary use of the append ('a') mode in file handling?",
+     o:["To delete the file content","To write new content to the file and erase old content",
+        "To add new content to the end of the file","To read the file content"], a:2},
+    {q:"How can you specify the path of a file to open in Python?",
+     o:["Only by using the filename","Using the file path in quotes",
+        "Using the file name without quotes","By importing the os module"], a:1},
+    {q:"In Python, which file mode allows both reading and writing of binary files?",
+     o:["'wb'","'rb'","'r+b'","'w+b'"], a:2},
+    {q:"What does the readline() method do?",
+     o:["Reads all lines in the file","Reads the first line and stops",
+        "Reads a single line and includes the newline character","None of the above"], a:2},
+    {q:"Which of the following operations can be performed using the open() function in Python?",
+     o:["Creating a new file","Reading an existing file","Appending data to an existing file","All of the above"], a:3},
+    {q:"What will the following code do?\nfile = open('example.txt', 'w')\nfile.write('Hello World!\\n')\nfile.close()",
+     o:["Write 'Hello World!' to a new file 'example.txt' and close it.",
+        "Append 'Hello World!' to the existing content of 'example.txt'.",
+        "Raise an error because 'example.txt' does not exist.","None of the above."], a:0},
+  ]
+},
+
+/* ─── UNIT 5 ─── */
+{
+  id:5, label:"Unit 5", color:"#a78bfa", icon:"📊",
+  name:"Exception Handling, Pandas & Matplotlib",
+  qs:[
+    /* Exception Handling */
+    {q:"What is the primary purpose of the try block in exception handling?",
+     o:["To define the code that might raise an exception.",
+        "To handle the exception if it occurs.",
+        "To execute code regardless of whether an exception occurs.",
+        "To specify alternative code to run if no exception occurs."], a:0},
+    {q:"Which block is executed if no exception occurs within the try block?",
+     o:["except","finally","else","None of the above"], a:2},
+    {q:"What is the purpose of the except block?",
+     o:["To define the code that might raise an exception.",
+        "To handle a specific type of exception.",
+        "To execute code regardless of whether an exception occurs.",
+        "To specify alternative code to run if no exception occurs."], a:1},
+    {q:"Which block is always executed, regardless of whether an exception is raised or caught?",
+     o:["try","except","else","finally"], a:3},
+    {q:"Which of the following is the correct order of blocks in a try-except-else-finally structure?",
+     o:["try, finally, except, else","try, except, else, finally",
+        "try, else, except, finally","try, except, finally, else"], a:1},
+    {q:"Which of these is NOT a common built-in Python exception?",
+     o:["TypeError","FileNotFoundError","SyntaxWarning","IndexError"], a:2},
+    {q:"What is the keyword used to begin a block of code that might raise an exception?",
+     o:["raise","except","try","catch"], a:2},
+    {q:"Which keyword is used to define a block of code that will always execute, whether an exception is raised or not?",
+     o:["else","finally","except","try"], a:1},
+    {q:"If a try block has multiple except blocks, which one handles the exception if it occurs?",
+     o:["The first except block in the code.",
+        "The except block that matches the type of exception raised.",
+        "The last except block in the code.","A randomly chosen except block."], a:1},
+    {q:"What happens if an exception is raised and there are no matching except blocks?",
+     o:["The program continues to run.","The program terminates.",
+        "The finally block is executed, and then the program continues.",
+        "The else block is executed, and then the program continues."], a:1},
+    {q:"Can you have a try block without any except blocks?",
+     o:["Yes, but only if you also have an else block.",
+        "Yes, but only if you also have a finally block.",
+        "No, you must have at least one except block.",
+        "No, unless you're using a context manager (with)."], a:1},
+    {q:"How do you specify the type of exception to catch in an except block?",
+     o:["Using the type keyword.",
+        "By writing the exception class name after the except keyword.",
+        "Using the instance of operator.","By using the catch keyword."], a:1},
+    {q:"Which block is executed after the try block completes successfully, but before the finally block?",
+     o:["except","else","catch","None of the above"], a:1},
+    {q:"Is it possible to have multiple except blocks for different exception types within a single try block?",
+     o:["No, only one except block is allowed.",
+        "Yes, you can have multiple except blocks.",
+        "Yes, but only if you use the catch keyword.",
+        "No, unless you nest try-except blocks."], a:1},
+    {q:"Which of the following is a good practice when handling exceptions?",
+     o:["Catching broad exceptions (like Exception) without a clear reason.",
+        "Silently ignoring exceptions.",
+        "Logging exceptions or taking appropriate action based on the exception type.",
+        "Always re-raising the exception without handling it."], a:2},
+    /* Pandas & Matplotlib */
+    {q:"What is Pandas used for in Python?",
+     o:["Web development","Data manipulation and analysis","Machine learning","Image processing"], a:1},
+    {q:"Which data structures does Pandas provide?",
+     o:["List and Tuple","Set and Dictionary","Series and DataFrame","Stack and Queue"], a:2},
+    {q:"Which function is used to read a CSV file in Pandas?",
+     o:["pd.read_file()","pd.read_csv()","pd.open_csv()","pd.load_csv()"], a:1},
+    {q:"What does df.fillna(0) do in Pandas?",
+     o:["Deletes missing values","Replaces missing values with 0","Sorts the DataFrame","Filters data"], a:1},
+    {q:"Which Python library is used for data visualization?",
+     o:["NumPy","Pandas","Matplotlib","SciPy"], a:2},
+    {q:"What type of plot is created using plt.plot(x, y)?",
+     o:["Bar chart","Line plot","Scatter plot","Histogram"], a:1},
+    {q:"Which function displays the first 5 rows of a Pandas DataFrame?",
+     o:["df.head()","df.first()","df.top()","df.preview()"], a:0},
+    {q:"Which Matplotlib function is used to display a graph?",
+     o:["plt.display()","plt.show()","plt.run()","plt.view()"], a:1},
+    {q:"Which function is used to remove rows with NaN values?",
+     o:["df.delete()","df.remove_na()","df.dropna()","df.clean()"], a:2},
+    {q:"What is the default index of a Pandas Series?",
+     o:["Starts from 1","Starts from 0","User-defined","Random"], a:1},
+    {q:"Which function is used to create a bar chart in Matplotlib?",
+     o:["plt.bar()","plt.barplot()","plt.barchart()","plt.column()"], a:0},
+    {q:"What is the use of plt.xlabel() in Matplotlib?",
+     o:["Sets the title of the graph","Labels the X-axis","Labels the Y-axis","Colors the graph"], a:1},
+    {q:"Which Pandas function is used to filter rows based on a condition?",
+     o:["df.query()","df.filter()","df[df['column'] > value]","df.select()"], a:2},
+    {q:"Which format can Pandas NOT directly read?",
+     o:["CSV","Excel","SQL","MP3"], a:3},
+    {q:"Why are Pandas and Matplotlib used together?",
+     o:["To create websites","To clean and visualize data",
+        "To build machine learning models","To edit images"], a:1},
+  ]
+}
+];
+
+const LTRS = ["A","B","C","D"];
+let playerName="", selUnit=null, questions=[], current=0, answers=[], timerSec=0, timerInt=null;
+
+/* ── BUILD UNIT CARDS ── */
+const grid=document.getElementById("unitsGrid");
+UNITS.forEach(u=>{
+  const c=document.createElement("div");
+  c.className=`unit-card u${u.id}`;
+  c.innerHTML=`<div class="u-icon">${u.icon}</div>
+    <div class="u-info">
+      <div class="u-label">${u.label} – ${u.name}</div>
+      <div class="u-meta">${u.qs.length} questions · 30 min timer</div>
+    </div>
+    <div class="u-check">✓</div>`;
+  c.onclick=()=>selectUnit(u.id);
+  grid.appendChild(c);
+});
+
+document.getElementById("nameInp").addEventListener("input",checkStart);
+
+function selectUnit(id){
+  selUnit=id;
+  document.querySelectorAll(".unit-card").forEach(c=>c.classList.remove("sel"));
+  document.querySelectorAll(".unit-card")[UNITS.findIndex(u=>u.id===id)].classList.add("sel");
+  checkStart();
+}
+function checkStart(){
+  const n=document.getElementById("nameInp").value.trim();
+  document.getElementById("btnStart").disabled=!(n.length>=2&&selUnit);
+}
+
+/* ── START ── */
+function startQuiz(){
+  playerName=document.getElementById("nameInp").value.trim();
+  const unit=UNITS.find(u=>u.id===selUnit);
+  questions=[...unit.qs];
+  answers=new Array(questions.length).fill(null);
+  current=0;
+  document.getElementById("qPlayerName").textContent=playerName;
+  document.getElementById("progFill").style.background=unit.color;
+  showScreen("s-quiz");
+  startTimer();
+  renderQ();
+}
+
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* ── TIMER ── */
+function startTimer(){
+  timerSec=30*60;
+  clearInterval(timerInt);
+  timerInt=setInterval(()=>{
+    timerSec--;
+    const m=String(Math.floor(timerSec/60)).padStart(2,"0");
+    const s=String(timerSec%60).padStart(2,"0");
+    document.getElementById("timerTxt").textContent=`${m}:${s}`;
+    document.getElementById("timerBox").classList.toggle("warn",timerSec<=300);
+    if(timerSec<=0){clearInterval(timerInt);submitQuiz();}
+  },1000);
+}
+
+/* ── RENDER Q ── */
+function renderQ(){
+  const unit=UNITS.find(u=>u.id===selUnit);
+  const q=questions[current];
+  const ua=answers[current];
+  const isAns=ua!==null;
+  const done=answers.filter(a=>a!==null).length;
+  const pct=Math.round((current/questions.length)*100);
+
+  document.getElementById("progLabel").textContent=`Q ${current+1} / ${questions.length}`;
+  document.getElementById("progAns").textContent=`${done} answered`;
+  document.getElementById("progFill").style.width=pct+"%";
+
+  const tag=document.getElementById("qUnitTag");
+  tag.textContent=`${unit.label} – ${unit.name}`;
+  tag.style.cssText=`background:${unit.color}1a;color:${unit.color};border:1px solid ${unit.color}40;`;
+
+  document.getElementById("qNum").textContent=`QUESTION ${String(current+1).padStart(2,"0")} OF ${questions.length}`;
+
+  // Question text — detect if it contains code (newlines + indentation pattern)
+  const qBody=document.getElementById("qBody");
+  qBody.scrollTop=0;
+
+  // Split question from code if needed
+  const lines=q.q.split("\n");
+  let mainText=lines[0], codeLines=lines.slice(1);
+  document.getElementById("qText").textContent=mainText;
+
+  // Remove old code block if any
+  const oldCode=document.getElementById("codeBlock");
+  if(oldCode) oldCode.remove();
+  if(codeLines.length>0 && codeLines.some(l=>l.trim())){
+    const code=document.createElement("div");
+    code.className="q-code";code.id="codeBlock";
+    code.textContent=codeLines.join("\n");
+    document.getElementById("qText").after(code);
+  }
+
+  // Options
+  const og=document.getElementById("optsGrid");og.innerHTML="";
+  q.o.forEach((opt,i)=>{
+    const btn=document.createElement("button");
+    btn.className="opt";
+    btn.innerHTML=`<span class="opt-ltr">${LTRS[i]}</span><span>${opt}</span>`;
+    if(isAns){
+      btn.disabled=true;
+      if(i===q.a) btn.classList.add("correct");
+      else if(i===ua) btn.classList.add("wrong");
+      else btn.classList.add("dim");
+    } else {
+      btn.onclick=()=>selectAns(i);
+    }
+    og.appendChild(btn);
+  });
+
+  // Feedback
+  const fb=document.getElementById("feedback");
+  fb.className="feedback";
+  if(isAns){
+    const ok=ua===q.a;
+    fb.className=`feedback show ${ok?"ok":"no"}`;
+    fb.innerHTML=ok?"✅ Correct! Great job!":`❌ Wrong! Correct answer: <b>${q.o[q.a]}</b>`;
+  }
+
+  // Nav
+  document.getElementById("btnPrev").disabled=current===0;
+  const isLast=current===questions.length-1;
+  document.getElementById("btnNext").style.display=isLast?"none":"block";
+  document.getElementById("btnSubmit").style.display=isLast?"block":"none";
+  document.getElementById("btnNext").disabled=!isAns;
+  document.getElementById("btnSubmit").disabled=!isAns;
+}
+
+function selectAns(i){
+  if(answers[current]!==null)return;
+  answers[current]=i;
+  renderQ();
+}
+function prevQ(){if(current>0){current--;renderQ();}}
+function nextQ(){if(current<questions.length-1){current++;renderQ();}}
+
+/* ── SUBMIT ── */
+function submitQuiz(){
+  clearInterval(timerInt);
+  buildResults();
+  showScreen("s-result");
+}
+
+function buildResults(){
+  const unit=UNITS.find(u=>u.id===selUnit);
+  const total=questions.length;
+  const correct=questions.filter((q,i)=>answers[i]===q.a).length;
+  const wrong=questions.filter((q,i)=>answers[i]!==null&&answers[i]!==q.a).length;
+  const pct=Math.round((correct/total)*100);
+
+  document.getElementById("rTotal").textContent=total;
+  document.getElementById("rCorrect").textContent=correct;
+  document.getElementById("rWrong").textContent=wrong;
+  document.getElementById("donutPct").textContent=pct+"%";
+
+  let emoji="🏆",title="Outstanding!";
+  if(pct>=80){emoji="🏆";title="Outstanding!";}
+  else if(pct>=60){emoji="🎯";title="Well Done!";}
+  else if(pct>=40){emoji="📚";title="Keep Studying!";}
+  else{emoji="💪";title="Keep Practicing!";}
+  document.getElementById("resEmoji").textContent=emoji;
+  document.getElementById("resTitle").textContent=title;
+  document.getElementById("resSub").textContent=`${playerName} · ${unit.label}: ${unit.name}`;
+
+  // Donut
+  const circ=2*Math.PI*55;
+  const ring=document.getElementById("donutRing");
+  ring.style.strokeDasharray=circ;
+  ring.style.strokeDashoffset=circ;
+  ring.style.stroke=unit.color;
+  ring.style.transition="none";
+  setTimeout(()=>{
+    ring.style.transition="stroke-dashoffset 1.5s ease";
+    ring.style.strokeDashoffset=circ-(pct/100)*circ;
+  },200);
+
+  // Breakdown
+  const bk=document.getElementById("breakdown");
+  bk.innerHTML=`<div class="bk-title">Performance by Block</div>`;
+  const bs=5;
+  for(let s=0;s<total;s+=bs){
+    const e=Math.min(s+bs,total);
+    let bc=0;for(let j=s;j<e;j++){if(answers[j]===questions[j].a)bc++;}
+    const cnt=e-s,bp=Math.round((bc/cnt)*100);
+    const row=document.createElement("div");row.className="bk-row";
+    row.innerHTML=`<div class="bk-lbl">Q${s+1}–${e}</div>
+      <div class="bk-bar-wrap"><div class="bk-bar" style="width:0%;background:${unit.color}" data-w="${bp}"></div></div>
+      <div class="bk-sc" style="color:${unit.color}">${bc}/${cnt}</div>`;
+    bk.appendChild(row);
+  }
+  setTimeout(()=>{document.querySelectorAll(".bk-bar").forEach(b=>{b.style.width=b.dataset.w+"%";});},400);
+
+  // Review
+  const rl=document.getElementById("revList");rl.innerHTML="";
+  questions.forEach((q,i)=>{
+    const ua=answers[i];const ok=ua===q.a;const skip=ua===null;
+    const div=document.createElement("div");
+    div.className=`rev-item ${skip?"rs":ok?"rc":"rw"}`;
+    const qShort=q.q.length>80?q.q.slice(0,80)+"…":q.q;
+    let tags="";
+    if(!skip&&!ok) tags+=`<span class="rtag your">Your: ${q.o[ua]}</span>`;
+    tags+=`<span class="rtag corr">${ok?"✓ ":"Correct: "}${q.o[q.a]}</span>`;
+    if(skip) tags+=`<span class="rtag skip">Not answered</span>`;
+    div.innerHTML=`<div class="rev-q">${skip?"⬜":ok?"✅":"❌"} Q${i+1}. ${qShort}</div><div class="rev-tags">${tags}</div>`;
+    rl.appendChild(div);
+  });
+
+  if(pct>=60) launchConfetti();
+}
+
+function launchConfetti(){
+  const c=document.getElementById("confetti");c.innerHTML="";
+  const cols=["#f59e0b","#34d399","#60a5fa","#f472b6","#a78bfa","#fff"];
+  for(let i=0;i<75;i++){
+    const el=document.createElement("div");el.className="cc";
+    el.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};
+      animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*1.5}s;
+      width:${5+Math.random()*7}px;height:${5+Math.random()*6}px;`;
+    c.appendChild(el);
+  }
+  setTimeout(()=>c.innerHTML="",7000);
+}
+
+function retake(){
+  showScreen("s-welcome");
+}
+</script>
+</body>
+</html>
